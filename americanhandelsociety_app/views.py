@@ -284,13 +284,19 @@ class Events(View):
 
 class BaseConference(View):
     template_name = "conference.html"
-    images_content = ()
+    hero_image = "images/hudson_handel.jpg"
+    images_content = (
+        '"George Frideric Handel," by Thomas Hudson, Public domain, via Wikimedia Commons.',
+    )
     conference_agenda = None
+    sections = ()  # Ordered list of partial template paths
 
     def get_context_data(self, **kwargs):
         return {
+            "hero_image": self.hero_image,
             "images_content": list(self.images_content),
             "conference_agenda": self.conference_agenda,
+            "sections": self.sections,
             **kwargs,
         }
 
@@ -299,10 +305,13 @@ class BaseConference(View):
 
 
 class ConferenceBoston2025(BaseConference):
-    images_content = (
-        '"George Frideric Handel," by Thomas Hudson, Public domain, via Wikimedia Commons.',
-    )
     conference_agenda = BOSTON_25_AGENDA
+    sections = (
+        "conferences/boston_2025/intro.html",
+        "conferences/boston_2025/agenda.html",
+        "conferences/boston_2025/concerts.html",
+        "conferences/boston_2025/accomodation.html",
+    )
 
 
 class Awards(View):
