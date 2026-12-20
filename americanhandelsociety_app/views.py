@@ -282,19 +282,27 @@ class Events(View):
         )
 
 
-class Conference(View):
+class BaseConference(View):
     template_name = "conference.html"
+    images_content = ()
+    conference_agenda = None
 
-    def get(self, request):
-        images_content = [
-            '"George Frideric Handel," by Thomas Hudson, Public domain, via Wikimedia Commons.',
-        ]
+    def get_context_data(self, **kwargs):
+        return {
+            "images_content": list(self.images_content),
+            "conference_agenda": self.conference_agenda,
+            **kwargs,
+        }
 
-        return render(
-            request,
-            self.template_name,
-            {"images_content": images_content, "conference_agenda": BOSTON_25_AGENDA},
-        )
+    def get(self, request, *args, **kwargs):
+        return render(request, self.template_name, self.get_context_data())
+
+
+class ConferenceBoston2025(BaseConference):
+    images_content = (
+        '"George Frideric Handel," by Thomas Hudson, Public domain, via Wikimedia Commons.',
+    )
+    conference_agenda = BOSTON_25_AGENDA
 
 
 class Awards(View):
