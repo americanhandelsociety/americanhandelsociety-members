@@ -24,7 +24,8 @@
 <script>
     $(document).ready(function () {
         var groupColumn = 0;
-        var myTable = $('#boston2025').dataTable({
+        var tableId = "{{ table_id|escapejs }}";
+        var myTable = $('#' + tableId).dataTable({
             "retrieve": true, // https://datatables.net/manual/tech-notes/3
             "lengthChange": false,
             "ordering": false,

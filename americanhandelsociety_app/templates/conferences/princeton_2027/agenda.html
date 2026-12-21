@@ -1,0 +1,23 @@
+{% load static %}
+
+<div class="outer-container schedule">
+    <h2>Program Schedule</h2>
+    <table id="{{ table_id }}" class="table grouped-row-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in conference_agenda %}
+            <tr>
+                <td>{{item.date | safe}}</td>
+                <td>{{item.time}}</td>
+                <td>{{item.description | safe}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

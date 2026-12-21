@@ -722,3 +722,193 @@ BOSTON_25_AGENDA = [
         "description": "<i class='fa-solid fa-hands-clapping'></i> Closing Remarks – Graydon Beeks",
     },
 ]
+
+PRINCETON_27_AGENDA = [
+    # Thursday
+    {
+        "date": "Thursday, March 18",
+        "time": "5:30pm",
+        "description": "Welcome Reception. Location: Tap Room, Nassau Inn (10 Palmer Square)",
+    },
+    {
+        "date": "Thursday, March 18",
+        "time": "7:00pm",
+        "location": "Princeton University Art Museum (45 Elm Drive)",
+        "description": "<h3 class='tr-header'>Concert</h3><p>Early Music Princeton with guest soloist, Lawrence Zazzo (countertenor), performing excerpts from Handel's <em>Admeto</em>.</p><p>Princeton University Art Museum (45 Elm Drive)</p><p>This event is free.</p>",
+    },
+    # Friday
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "8:30am",
+        "description": '<i class="fa-solid fa-utensils"></i> Breakfast',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "9:00am",
+        "description": '<i class="fa-solid fa-hands-clapping"></i> Welcome Remarks',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "",
+        "description": "<h3 class='tr-header'>Paper Session 1</h3><p>Oratorio and Opera</p>",
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "9:10am",
+        "description": 'Minji Kim (American Handel Society), "‘Hear the voice of love’: Sirenic Temptation and Samson’s Restoration in Hamilton and Handel’s <em>Samson</em>"',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "9:50am",
+        "description": 'Fred Fehleisen (The Juilliard School), "When Rejoicing Greatly Becomes Too Much of a Good Thing: Some Thoughts on Handel’s Creative Process in <em>Messiah</em>, Part I"',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "10:30am",
+        "description": '<i class="fa-solid fa-mug-hot"></i> Coffee Break',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "10:50am",
+        "description": 'Blake Johnson (Campbellsville University), "Handel’s Muses: Obbligato Parts in Handel’s Operas, 1720–1736"',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "11:30am",
+        "description": 'Ilaria Contesotto (Fondazione Ugo e Olga Levi, Venice, Italy), "Why <em>Berenice</em>? Farinelli, Venice, and Handel’s Repertorial Politics, 1734–1737"',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "12:15pm",
+        "description": '<i class="fa-solid fa-utensils"></i> Lunch Break',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "",
+        "description": "<h3 class='tr-header'>Paper Session 2</h3><p>Literary Collaborations</p>",
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "1:45pm",
+        "description": 'Ruth Smith (The Handel Institute), "Congreve Modulated for Handel"',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "2:25pm",
+        "description": 'Lawrence Zazzo (Newcastle University), "Handel’s Literary Collaborator(s), 1731–1741"',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "3:05pm",
+        "description": '<i class="fa-solid fa-mug-hot"></i> Coffee Break',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "",
+        "description": "<h3 class='tr-header'>Paper Session 3</h3><p>From the Sacred to the Royal</p>",
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "3:25pm",
+        "description": 'Graydon Beeks (Emeritus, Pomona College), "Editing the A Major Te Deum, HWV 282"',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "4:00pm",
+        "description": 'Donald Burrows (Emeritus, The Open University), "‘God save the King’: Performances of the Coronation Anthems During Handel’s Lifetime"',
+    },
+    {
+        "date": "Friday, March 19</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "7:30pm",
+        "location": "Princeton Theological Seminary Chapel",
+        "description": "<h3 class='tr-header'>Paul Traver Memorial Concert</h3><p>Princeton University Chamber Choir, directed by Gabriel Crouch, performing Handel’s <em>Dixit Dominus</em> and Coronation Anthems.</p><p>Princeton Theological Seminary Chapel</p><p>This event is free.</p>",
+    },
+    # Saturday
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "9:00am",
+        "description": '<i class="fa-solid fa-utensils"></i> Breakfast',
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "9:30am",
+        "description": 'A Conversation with Berta Joncus (Guildhall School of Music and Drama) and Wendy Heller (Princeton University), "Abolition Song and Its Legacies: Why It Matters for Handel Research"',
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "10:20am",
+        "description": '<i class="fa-solid fa-mug-hot"></i> Coffee Break',
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "",
+        "description": "<h3 class='tr-header'>Paper Session 4</h3><p>Handel’s Compositional Methods</p>",
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "10:40am",
+        "description": 'Kenneth Nott (The Hartt School, University of Hartford), "Two ‘Oddities’ from the 1759 Revival of <em>Solomon</em>: Toward a Definition of Handel’s ‘Blind’ Style"',
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "11:20am",
+        "description": 'Jonathan Salamon (University of Cambridge), "Towards a Typology of Handelian Schemata: A Keyboardist’s Approach"',
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "12:00pm",
+        "description": '<i class="fa-solid fa-utensils"></i> Lunch Break / AHS Board Meeting',
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "2:00pm",
+        "description": "Panel: TBA",
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "3:30pm",
+        "description": '<i class="fa-solid fa-mug-hot"></i> Coffee Break',
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "4:00pm",
+        "description": "<h3 class='tr-header'>Howard Serwer Memorial Lecture</h3><p>Steven Zohn (Temple University), \"Imbibing Musical Poison: Telemann, Handel, and the Leipzig-Halle Connection\"</p>",
+    },
+    {
+        "date": "Saturday, March 20</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "7:00pm",
+        "location": "Prospect House (Washington Street)",
+        "description": '<i class="fa-solid fa-utensils"></i> Banquet. Location: Prospect House (Washington Street). Tickets must be purchased separately.',
+    },
+    # Sunday
+    {
+        "date": "Sunday, March 21</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "9:00am",
+        "description": '<i class="fa-solid fa-utensils"></i> Breakfast',
+    },
+    {
+        "date": "Sunday, March 21</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "9:30am",
+        "description": "Open Business Meeting",
+    },
+    {
+        "date": "Sunday, March 21</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "",
+        "description": "<h3 class='tr-header'>Paper Session 5</h3><p>Reception</p>",
+    },
+    {
+        "date": "Sunday, March 21</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "10:10am",
+        "description": 'Ziying Wang (University of Oxford), "Handel’s <em>Messiah</em> in China: A History of Transmission and Reception"',
+    },
+    {
+        "date": "Sunday, March 21</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "10:50am",
+        "description": 'Robert Ketterer (Emeritus, University of Iowa), "Senza il meraviglioso: Handel at the Chicago Opera Theater, 2001–2012"',
+    },
+    {
+        "date": "Sunday, March 21</br>Taplin Auditorium, Fine Hall, Princeton University",
+        "time": "11:30am",
+        "description": "<i class='fa-solid fa-hands-clapping'></i> Closing Remarks",
+    },
+]

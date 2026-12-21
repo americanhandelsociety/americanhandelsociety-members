@@ -30,6 +30,7 @@ from americanhandelsociety_app.constants import (
     HONORARY_DIRECTORS,
     HOWARD_SERWER_LECTURES,
     KNAPP_FELLOWSHIP_WINNERS,
+    PRINCETON_27_AGENDA,
     RESEARCH_MATERIALS,
 )
 from americanhandelsociety_app.forms import (
@@ -289,7 +290,8 @@ class BaseConference(View):
         '"George Frideric Handel," by Thomas Hudson, Public domain, via Wikimedia Commons.',
     )
     conference_agenda = None
-    sections = ()  # Ordered list of partial template paths
+    sections = ()
+    table_id = None
 
     def get_context_data(self, **kwargs):
         return {
@@ -297,6 +299,7 @@ class BaseConference(View):
             "images_content": list(self.images_content),
             "conference_agenda": self.conference_agenda,
             "sections": self.sections,
+            "table_id": self.table_id,
             **kwargs,
         }
 
@@ -306,11 +309,23 @@ class BaseConference(View):
 
 class ConferenceBoston2025(BaseConference):
     conference_agenda = BOSTON_25_AGENDA
+    table_id = "boston2025"
     sections = (
         "conferences/boston_2025/intro.html",
         "conferences/boston_2025/agenda.html",
         "conferences/boston_2025/concerts.html",
         "conferences/boston_2025/accomodation.html",
+    )
+
+
+class ConferencePrinceton2027(BaseConference):
+    conference_agenda = PRINCETON_27_AGENDA
+    table_id = "princeton2027"
+    sections = (
+        "conferences/princeton_2027/intro.html",
+        "conferences/princeton_2027/agenda.html",
+        "conferences/princeton_2027/concerts.html",
+        "conferences/princeton_2027/accomodation.html",
     )
 
 
