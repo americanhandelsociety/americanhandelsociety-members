@@ -17,7 +17,8 @@ from americanhandelsociety_app.views import (
     Logout,
     Home,
     Events,
-    Conference,
+    ConferenceBoston2025,
+    ConferencePrinceton2027,
     Awards,
     Newsletter,
     Renew,
@@ -37,7 +38,16 @@ from americanhandelsociety_app.webhooks import MembershipRenewalWebhook
 urlpatterns = [
     path("", Home.as_view(), name="home"),
     path("events/", Events.as_view(), name="events"),
-    path("conference/", Conference.as_view(), name="conference"),
+    path(
+        "conference-boston-2025/",
+        ConferenceBoston2025.as_view(),
+        name="conference-boston-2025",
+    ),
+    path(
+        "conference-princeton-2027/",
+        ConferencePrinceton2027.as_view(),
+        name="conference-princeton-2027",
+    ),
     path("awards/", Awards.as_view(), name="awards"),
     path("newsletter/", Newsletter.as_view(), name="newsletter"),
     path("research-materials/", ResearchMaterials.as_view(), name="research-materials"),

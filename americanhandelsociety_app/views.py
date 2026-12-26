@@ -30,6 +30,7 @@ from americanhandelsociety_app.constants import (
     HONORARY_DIRECTORS,
     HOWARD_SERWER_LECTURES,
     KNAPP_FELLOWSHIP_WINNERS,
+    PRINCETON_27_AGENDA,
     RESEARCH_MATERIALS,
 )
 from americanhandelsociety_app.forms import (
@@ -282,19 +283,54 @@ class Events(View):
         )
 
 
-class Conference(View):
+class BaseConference(View):
     template_name = "conference.html"
+    hero_image = "images/hudson_handel.jpg"
+    images_content = None
+    conference_agenda = None
+    sections = ()
+    table_id = None
 
-    def get(self, request):
-        images_content = [
-            '"George Frideric Handel," by Thomas Hudson, Public domain, via Wikimedia Commons.',
-        ]
+    def get_context_data(self, **kwargs):
+        return {
+            "hero_image": self.hero_image,
+            "images_content": list(self.images_content),
+            "conference_agenda": self.conference_agenda,
+            "sections": self.sections,
+            "table_id": self.table_id,
+            **kwargs,
+        }
 
-        return render(
-            request,
-            self.template_name,
-            {"images_content": images_content, "conference_agenda": BOSTON_25_AGENDA},
-        )
+    def get(self, request, *args, **kwargs):
+        return render(request, self.template_name, self.get_context_data())
+
+
+class ConferenceBoston2025(BaseConference):
+    images_content = (
+        '"George Frideric Handel," by Thomas Hudson, Public domain, via Wikimedia Commons.',
+    )
+    conference_agenda = BOSTON_25_AGENDA
+    table_id = "boston2025"
+    sections = (
+        "conferences/boston_2025/intro.html",
+        "conferences/boston_2025/agenda.html",
+        "conferences/boston_2025/concerts.html",
+        "conferences/boston_2025/accomodation.html",
+    )
+
+
+class ConferencePrinceton2027(BaseConference):
+    images_content = (
+        '"Portrait of Handel next to his harpsichord," by Philip Mercier (c. 1730), Public domain, via Wikimedia Commons.',
+    )
+    conference_agenda = PRINCETON_27_AGENDA
+    table_id = "princeton2027"
+    sections = (
+        "conferences/princeton_2027/intro.html",
+        "conferences/princeton_2027/agenda.html",
+        "conferences/princeton_2027/concerts.html",
+        "conferences/princeton_2027/accomodation.html",
+    )
 
 
 class Awards(View):
