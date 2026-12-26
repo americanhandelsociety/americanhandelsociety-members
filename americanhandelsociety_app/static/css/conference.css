@@ -6,6 +6,40 @@
     text-align: center;
 }
 
+.serwer {
+    /* flex */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8rem;
+
+    background-color: #d1cfcf6e;
+    margin: auto;
+    padding: 6rem 12rem;
+}
+
+.serwer .serwer-info {
+    display: flex;
+    flex: row;
+    gap: 5rem;
+    align-items: center;
+}
+
+.serwer .serwer-info img {
+    border-radius: 5%;
+}
+
+@media screen and (min-width: 0px) and (max-width: 820px) {
+    .serwer {
+        gap: 2rem;
+        padding: 4rem;
+    }
+    .serwer .serwer-info {
+      flex-direction: column;
+    }
+}
+
 .concerts {
     /* flex */
     display: flex;
