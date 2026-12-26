@@ -328,6 +328,7 @@ class ConferencePrinceton2027(BaseConference):
     sections = (
         "conferences/princeton_2027/intro.html",
         "conferences/princeton_2027/agenda.html",
+        "conferences/princeton_2027/serwer.html",
         "conferences/princeton_2027/concerts.html",
         "conferences/princeton_2027/accomodation.html",
     )
