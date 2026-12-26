@@ -286,9 +286,7 @@ class Events(View):
 class BaseConference(View):
     template_name = "conference.html"
     hero_image = "images/hudson_handel.jpg"
-    images_content = (
-        '"George Frideric Handel," by Thomas Hudson, Public domain, via Wikimedia Commons.',
-    )
+    images_content = None
     conference_agenda = None
     sections = ()
     table_id = None
@@ -308,6 +306,9 @@ class BaseConference(View):
 
 
 class ConferenceBoston2025(BaseConference):
+    images_content = (
+        '"George Frideric Handel," by Thomas Hudson, Public domain, via Wikimedia Commons.',
+    )
     conference_agenda = BOSTON_25_AGENDA
     table_id = "boston2025"
     sections = (
@@ -319,6 +320,9 @@ class ConferenceBoston2025(BaseConference):
 
 
 class ConferencePrinceton2027(BaseConference):
+    images_content = (
+        '"Portrait of Handel next to his harpsichord," by Philip Mercier (c. 1730), Public domain, via Wikimedia Commons.',
+    )
     conference_agenda = PRINCETON_27_AGENDA
     table_id = "princeton2027"
     sections = (
