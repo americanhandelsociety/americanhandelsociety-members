@@ -85,3 +85,8 @@ h3.tr-header {
 .pdfs {
     text-align: center;
 }
+
+.sm-detail {
+    font-size: 1.8rem;
+    color: rgba(121, 121, 121);
+}
