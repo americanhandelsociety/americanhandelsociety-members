@@ -159,6 +159,7 @@ BOARD_OF_DIRECTORS = [
     ("Nathan Link", "Ken Nott"),
     ("Marjorie Pomeroy", "Mark Risinger"),
     ("John Roberts", "Ayana Smith"),
+    ("Lawrence Zazzo", ""),
 ]
 
 HONORARY_DIRECTORS = [
