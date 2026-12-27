@@ -244,3 +244,54 @@ def test_model_membership_admin_display_method(members_of_all_types):
         "Theodora Circle",
         "Messiah Circle",
     } == set(member.membership() for member in Member.objects.all())
+
+
+@pytest.mark.parametrize(
+    "raw_value,expected",
+    [
+        ("AHS Regular", Member.MembershipType.REGULAR.value),
+        ("AHS Student", Member.MembershipType.STUDENT.value),
+        ("AHS Retired", Member.MembershipType.RETIRED.value),
+        ("AHS Joint", Member.MembershipType.JOINT.value),
+        ("AHS Rinaldo Circle", Member.MembershipType.RINALDO_CIRCLE.value),
+        ("AHS Cleopatra Circle", Member.MembershipType.CLEOPATRA_CIRCLE.value),
+        ("AHS Theodora Circle", Member.MembershipType.THEODORA_CIRCLE.value),
+        ("AHS Messiah Circle", Member.MembershipType.MESSIAH_CIRCLE.value),
+        # Bundled / multi-part strings
+        (
+            "AHS Student,TRIPLE GFHG + Göttinger + Karlsruhe Student",
+            Member.MembershipType.STUDENT.value,
+        ),
+        (
+            "TRIPLE GFHG + Göttinger + Karlsruhe Student,AHS Regular",
+            Member.MembershipType.REGULAR.value,
+        ),
+        (
+            "AHS Theodora Circle, Extra Partner Org",
+            Member.MembershipType.THEODORA_CIRCLE.value,
+        ),
+        # Case and whitespace variations
+        ("  ahs joint  ", Member.MembershipType.JOINT.value),
+        ("AHS   MESSIAH   CIRCLE", Member.MembershipType.MESSIAH_CIRCLE.value),
+    ],
+)
+def test_membership_type_parse_from_string_valid(raw_value, expected):
+    assert Member.MembershipType.parse_from_string(raw_value) == expected
+
+
+@pytest.mark.parametrize(
+    "raw_value",
+    [
+        None,
+        "",
+        "   ",
+        "Regular",
+        "Student",
+        "Theodora Circle",
+        "TRIPLE GFHG + Göttinger + Karlsruhe Student",
+        "AHS Unknown",
+        "Not AHS Regular",
+    ],
+)
+def test_membership_type_parse_from_string_unrecognized(raw_value):
+    assert Member.MembershipType.parse_from_string(raw_value) is None

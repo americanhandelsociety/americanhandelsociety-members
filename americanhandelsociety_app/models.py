@@ -1,4 +1,5 @@
 import uuid
+import re
 
 from django.utils.functional import cached_property
 from django.db import models
@@ -62,6 +63,31 @@ class Member(AbstractUser):
         CLEOPATRA_CIRCLE = "CLEOPATRA_CIRCLE", "125.00"
         THEODORA_CIRCLE = "THEODORA_CIRCLE", "250.00"
         MESSIAH_CIRCLE = "MESSIAH_CIRCLE", "500.00"
+
+        @classmethod
+        def parse_from_string(cls, raw_value: str | None) -> str | None:
+            if not raw_value:
+                return None
+
+            normalized = re.sub(r"\s+", " ", raw_value.strip().lower())
+            prefix = r"(?:^|[,|;/])\s*ahs\s+"
+
+            ahs_matchers = [
+                (rf"{prefix}rinaldo\s+circle\b", cls.RINALDO_CIRCLE.value),
+                (rf"{prefix}cleopatra\s+circle\b", cls.CLEOPATRA_CIRCLE.value),
+                (rf"{prefix}theodora\s+circle\b", cls.THEODORA_CIRCLE.value),
+                (rf"{prefix}messiah\s+circle\b", cls.MESSIAH_CIRCLE.value),
+                (rf"{prefix}regular\b", cls.REGULAR.value),
+                (rf"{prefix}student\b", cls.STUDENT.value),
+                (rf"{prefix}retired\b", cls.RETIRED.value),
+                (rf"{prefix}joint\b", cls.JOINT.value),
+            ]
+
+            for pattern, value in ahs_matchers:
+                if re.search(pattern, normalized):
+                    return value
+
+            return None
 
         @classmethod
         def undo_friendly_name(self, value: str):
