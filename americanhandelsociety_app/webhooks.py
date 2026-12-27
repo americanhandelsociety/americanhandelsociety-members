@@ -1,12 +1,12 @@
 import logging
 from datetime import datetime, timezone
 
-from rest_framework.generics import GenericAPIView
-from rest_framework.response import Response
-from rest_framework.exceptions import ValidationError
-from rest_framework import status, serializers
+from django.core.exceptions import ValidationError as DjangoValidationError
+from rest_framework import serializers, status
 from rest_framework.authentication import TokenAuthentication
+from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAdminUser
+from rest_framework.response import Response
 
 from americanhandelsociety_app.models import Member
 
@@ -33,10 +33,19 @@ class MemberRenewalSerializer(serializers.ModelSerializer):
 
     def to_internal_value(self, data):
         data_copy = data.copy()
-        membership_type = data.get("membership_type")
-        if membership_type:
-            membership_type = Member.MembershipType.undo_friendly_name(membership_type)
-            data_copy["membership_type"] = membership_type
+        raw_membership_type = data.get("membership_type")
+
+        if isinstance(raw_membership_type, str):
+            parsed = Member.MembershipType.parse_from_string(raw_membership_type)
+            if not parsed:
+                raise serializers.ValidationError(
+                    {
+                        "membership_type": [
+                            f"Unrecognized membership type: '{raw_membership_type}'"
+                        ]
+                    }
+                )
+            data_copy["membership_type"] = parsed
 
         return super().to_internal_value(data_copy)
 
@@ -54,9 +63,8 @@ class MembershipRenewalWebhook(GenericAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        email = serializer.data.get("confirmed_member_email") or serializer.data.get(
-            "email"
-        )
+        data = serializer.validated_data
+        email = data.get("confirmed_member_email") or data["email"]
 
         try:
             member = Member.objects.get(email=email)
@@ -66,13 +74,16 @@ class MembershipRenewalWebhook(GenericAPIView):
 
         member.is_active = True
         member.date_of_last_membership_payment = datetime.now(timezone.utc)
-        member.membership_type = serializer.data.get("membership_type")
-        member.first_name = serializer.data.get("first_name")
-        member.last_name = serializer.data.get("last_name")
+        member.membership_type = data["membership_type"]
+
+        if "first_name" in data:
+            member.first_name = data["first_name"]
+        if "last_name" in data:
+            member.last_name = data["last_name"]
 
         try:
             member.full_clean()
-        except ValidationError as e:
+        except DjangoValidationError as e:
             return self.handle_error({"error": {"message": e.messages}})
 
         member.save()

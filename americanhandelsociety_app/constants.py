@@ -1,7 +1,7 @@
 from django.templatetags.static import static
 
 ZEFFY_EMBED_URL_FOR_RENEWAL_FORM = (
-    "https://www.zeffy.com/embed/ticketing/membership-renewal-3"
+    "https://www.zeffy.com/en-US/ticketing/american-handel-society-memberhsip"
 )
 
 RESEARCH_MATERIALS = {
